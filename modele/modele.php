@@ -59,8 +59,7 @@ function pairesEnfant ($connexion) {
 	FROM ENFANT e1 NATURAL JOIN LIEUX l1, ENFANT e2 NATURAL JOIN LIEUX l2 
 	WHERE e1.nomEnfant = e2.nomEnfant
 	AND e1.prenomEnfant = e2.prenomEnfant
-	AND e1.idLieu != e2.idLieu
-	GROUP BY nomEnfant";
+	AND e1.idLieu < e2.idLieu";
 	$res = mysqli_query($connexion, $requete);
 	$instances = mysqli_fetch_all($res);
 	return $instances;
