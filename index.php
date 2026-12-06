@@ -5,7 +5,8 @@ ini_set('display_startup_errors', 1); // affiche les erreurs (au cas où)
 error_reporting(E_ALL); // affiche les erreurs (au cas où)
 require('inc/routes.php'); // fichiers de routes
 require('inc/includes.php'); // inclut des informations du site (nom, slogan)
-require('inc/config-bd.php'); // fichier de configuration d'accès à la BD
+$localConfig = __DIR__ . '/inc/config-bd.local.php';
+require is_file($localConfig) ? $localConfig : __DIR__ . '/inc/config-bd.php';
 require_once('modele/modele.php'); // inclut le fichier modele
 
 $connexion = getConnexionBD(); // connexion à la BD
